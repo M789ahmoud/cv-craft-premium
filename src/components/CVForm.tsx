@@ -11,14 +11,33 @@ import CertificationsForm from './form/CertificationsForm';
 import LanguagesForm from './form/LanguagesForm';
 import AwardsForm from './form/AwardsForm';
 import { Wand2, FileDown, Copy, RefreshCcw } from 'lucide-react';
+import { generatePDF } from '../utils/pdfUtils';
+import toast from 'react-hot-toast';
 
 const CVForm: React.FC = () => {
   const { loadExampleData, resetData } = useCV();
-  
   const [activeTab, setActiveTab] = useState('basic');
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
 
-  const handleGeneratePDF = () => {
-    window.print();
+  const handleGeneratePDF = async () => {
+    setIsGeneratingPDF(true);
+    try {
+      await generatePDF();
+    } catch (error) {
+      toast.error('Failed to generate PDF');
+      console.error(error);
+    } finally {
+      setIsGeneratingPDF(false);
+    }
+  };
+
+  const handleCopyAsText = () => {
+    const element = document.getElementById('cv-preview');
+    if (element) {
+      const text = element.innerText;
+      navigator.clipboard.writeText(text);
+      toast.success('CV copied to clipboard!');
+    }
   };
 
   const tabs = [
@@ -30,35 +49,47 @@ const CVForm: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-6">
+      {/* Header */}
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">CV Builder</h1>
-        <div className="flex space-x-2">
+        <div>
+          <h2 className="text-2xl font-serif font-bold" style={{ color: 'var(--primary)' }}>
+            CV Editor
+          </h2>
+          <p className="text-sm mt-1" style={{ color: 'var(--muted-foreground)' }}>
+            Fill in your information
+          </p>
+        </div>
+        <div className="flex gap-2">
           <button
             onClick={loadExampleData}
-            className="flex items-center px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium"
+            className="btn btn-sm btn-outline flex items-center gap-2"
           >
-            <Wand2 size={16} className="mr-1" /> Test Autofill
+            <Wand2 size={16} /> Example
           </button>
           <button
             onClick={resetData}
-            className="flex items-center px-3 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors text-sm font-medium"
+            className="btn btn-sm btn-ghost flex items-center gap-2"
           >
-            <RefreshCcw size={16} className="mr-1" /> Reset
+            <RefreshCcw size={16} /> Reset
           </button>
         </div>
       </div>
 
-      <div className="border-b border-gray-200">
-        <nav className="flex -mb-px">
+      {/* Divider */}
+      <div className="divider-gold"></div>
+
+      {/* Tabs */}
+      <div style={{ borderBottom: '2px solid var(--border)' }}>
+        <nav className="flex gap-0 -mb-px overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`whitespace-nowrap py-3 px-4 border-b-2 font-medium text-sm ${
-                activeTab === tab.id
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
+              className="whitespace-nowrap py-3 px-4 font-medium text-sm transition-all relative"
+              style={{
+                color: activeTab === tab.id ? 'var(--accent)' : 'var(--muted-foreground)',
+                borderBottom: activeTab === tab.id ? '3px solid var(--accent)' : 'none',
+              }}
             >
               {tab.label}
             </button>
@@ -66,56 +97,60 @@ const CVForm: React.FC = () => {
         </nav>
       </div>
 
+      {/* Content */}
       <div className="space-y-6">
         {activeTab === 'basic' && (
-          <>
+          <div className="space-y-6 animate-fadeIn">
             <PersonalInfoForm />
+            <div className="divider"></div>
             <SummaryForm />
+            <div className="divider"></div>
             <SkillsForm />
+            <div className="divider"></div>
             <LinksForm />
-          </>
+          </div>
         )}
-        
+
         {activeTab === 'education' && (
-          <>
+          <div className="animate-fadeIn">
             <EducationForm />
-          </>
+          </div>
         )}
-        
+
         {activeTab === 'experience' && (
-          <>
+          <div className="animate-fadeIn">
             <ExperienceForm />
-          </>
+          </div>
         )}
-        
+
         {activeTab === 'optional' && (
-          <>
+          <div className="space-y-6 animate-fadeIn">
             <ProjectsForm />
+            <div className="divider"></div>
             <CertificationsForm />
+            <div className="divider"></div>
             <LanguagesForm />
+            <div className="divider"></div>
             <AwardsForm />
-          </>
+          </div>
         )}
       </div>
 
-      <div className="flex space-x-3 pt-4 border-t border-gray-200 mt-8 print:hidden">
+      {/* Actions */}
+      <div className="flex gap-3 pt-4 mt-8 print:hidden" style={{ borderTop: '1px solid var(--border)' }}>
         <button
           onClick={handleGeneratePDF}
-          className="flex-1 flex justify-center items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+          disabled={isGeneratingPDF}
+          className="flex-1 btn btn-primary flex justify-center items-center gap-2"
         >
-          <FileDown size={18} className="mr-2" /> Download as PDF
+          <FileDown size={18} />
+          {isGeneratingPDF ? 'Generating...' : 'Download PDF'}
         </button>
         <button
-          onClick={() => {
-            const element = document.getElementById('cv-preview');
-            if (element) {
-              const text = element.innerText;
-              navigator.clipboard.writeText(text);
-            }
-          }}
-          className="flex-1 flex justify-center items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors"
+          onClick={handleCopyAsText}
+          className="flex-1 btn btn-outline flex justify-center items-center gap-2"
         >
-          <Copy size={18} className="mr-2" /> Copy as Text
+          <Copy size={18} /> Copy as Text
         </button>
       </div>
     </div>

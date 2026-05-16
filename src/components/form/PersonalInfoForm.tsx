@@ -1,6 +1,7 @@
 import React from 'react';
 import { useCV } from '../../context/CVContext';
 import { User, MapPin, Mail, Phone, Briefcase } from 'lucide-react';
+import FormInput from '../FormInput';
 
 const PersonalInfoForm: React.FC = () => {
   const { cvData, updatePersonalInfo } = useCV();
@@ -13,78 +14,58 @@ const PersonalInfoForm: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl font-bold text-gray-800">Personal Information</h2>
-      
+      <div>
+        <h3 className="font-serif font-bold text-lg" style={{ color: 'var(--primary)' }}>
+          Personal Information
+        </h3>
+        <p className="text-sm mt-1" style={{ color: 'var(--muted-foreground)' }}>
+          Your basic professional details
+        </p>
+      </div>
+
       <div className="space-y-4">
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500">
-            <User size={18} />
-          </div>
-          <input
-            type="text"
-            name="fullName"
-            value={personalInfo.fullName}
-            onChange={handleChange}
-            placeholder="Full Name"
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          />
-        </div>
+        <FormInput
+          name="fullName"
+          value={personalInfo.fullName}
+          onChange={handleChange}
+          placeholder="Full Name"
+          icon={User}
+          required
+        />
 
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500">
-            <Briefcase size={18} />
-          </div>
-          <input
-            type="text"
-            name="jobTitle"
-            value={personalInfo.jobTitle}
-            onChange={handleChange}
-            placeholder="Job Title"
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          />
-        </div>
+        <FormInput
+          name="jobTitle"
+          value={personalInfo.jobTitle}
+          onChange={handleChange}
+          placeholder="Job Title"
+          icon={Briefcase}
+        />
 
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500">
-            <MapPin size={18} />
-          </div>
-          <input
-            type="text"
-            name="location"
-            value={personalInfo.location}
-            onChange={handleChange}
-            placeholder="Location"
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          />
-        </div>
+        <FormInput
+          name="location"
+          value={personalInfo.location}
+          onChange={handleChange}
+          placeholder="Location"
+          icon={MapPin}
+        />
 
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500">
-            <Mail size={18} />
-          </div>
-          <input
-            type="email"
-            name="email"
-            value={personalInfo.email}
-            onChange={handleChange}
-            placeholder="Email"
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          />
-        </div>
+        <FormInput
+          name="email"
+          value={personalInfo.email}
+          onChange={handleChange}
+          placeholder="Email"
+          type="email"
+          icon={Mail}
+        />
 
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500">
-            <Phone size={18} />
-          </div>
-          <input
-            type="tel"
-            name="phone"
-            value={personalInfo.phone}
-            onChange={handleChange}
-            placeholder="Phone Number"
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          />
-        </div>
+        <FormInput
+          name="phone"
+          value={personalInfo.phone}
+          onChange={handleChange}
+          placeholder="Phone Number"
+          type="tel"
+          icon={Phone}
+        />
       </div>
     </div>
   );

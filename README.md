@@ -1,116 +1,237 @@
-# 💼 Professional CV Creator
+# CV Craft - Premium CV Builder
 
-A sleek **CV creation web app** built with **React**, **TypeScript**, and **Vite**. Design, preview, and download professional resumes in real time — all within a clean, modular interface that works great on any device.
+A modern, premium CV builder with editorial design and real-time preview. Built with React, TypeScript, and Tailwind CSS.
 
-## 🌐 Live Demo  
-🔗 [professional-cv-creator.netlify.app](https://lively-frangipane-8dc88b.netlify.app)
+## ✨ Features
 
----
+### 🎨 Premium Design System
+- **Navy + Gold Color Palette**: Professional and elegant aesthetic
+- **Editorial Typography**: Playfair Display (headings) + Inter (body)
+- **Smooth Animations**: Fade-in, slide, and scale transitions
+- **Responsive Design**: Mobile-first approach for all devices
 
-## 🚀 Features
+### 📝 CV Editor
+- **Split-View Layout**: Form on left, live preview on right
+- **Tabbed Sections**: Organize information into logical groups
+  - Basic Info (Personal, Summary, Skills, Links)
+  - Education
+  - Experience
+  - Additional (Projects, Certifications, Languages, Awards)
+- **Floating Labels**: Modern input design with smooth animations
+- **Real-time Preview**: See changes instantly
 
-- ⚡ **Live Preview** – Instantly see your CV as you edit.
-- 🧾 **Download as PDF** – Export your resume with polished formatting.
-- 📋 **Copy as Plain Text** – Easily share your CV anywhere.
-- 🧪 **Test Autofill** – Try with demo data in one click.
-- 📱 **Responsive Design** – Works beautifully on desktop & mobile.
-- 🧩 **Modular Components** – Maintainable and extendable codebase.
-- ➕ **Optional Sections** – Toggle projects, certifications, awards, and more.
+### 📄 CV Templates
+- **Modern**: Contemporary Navy + Gold design
+- **Classic**: Traditional professional style
+- **Creative**: Bold and artistic approach
 
----
+### 💾 Export Options
+- **PDF Download**: High-quality PDF export with proper formatting
+- **Copy as Text**: Quick copy to clipboard for pasting elsewhere
 
-## 🛠️ Tech Stack
+### 🔧 Form Features
+- **Floating Label Inputs**: Elegant input fields with smooth focus states
+- **Icon Integration**: Lucide icons for visual clarity
+- **Add/Remove Fields**: Dynamic array fields for multiple entries
+- **Form Validation**: Real-time validation feedback
 
-- **Frontend:** React + TypeScript  
-- **Build Tool:** Vite  
-- **Styling:** Tailwind CSS  
-- **PDF Export:** `html2canvas`, `jsPDF`  
-- **State Management:** React Context API  
-- **Notifications:** `react-hot-toast`  
-- **Icons:** Lucide React  
-- **Utils:** UUID  
-- **Linting:** ESLint + TypeScript ESLint  
+## 🚀 Getting Started
 
----
+### Prerequisites
+- Node.js 16+
+- npm or yarn
 
-## 📦 Installation & Setup
+### Installation
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/your-username/professional-cv-creator.git
-cd professional-cv-creator
+# Clone the repository
+git clone https://github.com/yourusername/cv-craft.git
+cd cv-craft
 
-# 2. Install dependencies
+# Install dependencies
 npm install
 
-# 3. Start the development server
+# Start development server
 npm run dev
 
-# 4. Open in your browser (optional: edit port at settings.json)
-# Visit: http://localhost:5173
-```
-
----
-
-## 🚢 Deployment
-
-This project is pre-configured for static hosting on platforms like **Netlify**, **Vercel**, or **GitHub Pages** using the Vite build output.
-
-```bash
 # Build for production
-npm run build
-
-# Output will be generated in the 'dist' folder
-# Deploy the 'dist' folder to any static hosting provider
+npm build
 ```
 
----
+The app will be available at `http://localhost:5173`
 
-## 📌 Roadmap
+## 📁 Project Structure
 
-- [x] Real-time CV editing with live preview  
-- [x] Downloadable PDF with basic formatting  
-- [x] Copy CV as plain text  
-- [ ] Add AI-powered text enhancer for CV content  
-- [ ] Introduce multiple professional design themes  
-- [ ] Integrate with **secret site** to send CV + message in one click
-- [ ] Add cover letter builder  
-- [ ] Drag-and-drop layout customization  
+```
+src/
+├── components/
+│   ├── CVCreator.tsx          # Main app container
+│   ├── CVForm.tsx             # Form controller
+│   ├── CVPreview.tsx          # CV preview renderer
+│   ├── FormInput.tsx          # Reusable input component
+│   ├── TemplateSwitcher.tsx   # Template selector
+│   ├── form/                  # Form section components
+│   │   ├── PersonalInfoForm.tsx
+│   │   ├── SummaryForm.tsx
+│   │   ├── SkillsForm.tsx
+│   │   ├── EducationForm.tsx
+│   │   ├── ExperienceForm.tsx
+│   │   ├── ProjectsForm.tsx
+│   │   ├── CertificationsForm.tsx
+│   │   ├── LanguagesForm.tsx
+│   │   ├── LinksForm.tsx
+│   │   └── AwardsForm.tsx
+│   └── preview/
+│       └── CVPreview.tsx
+├── context/
+│   └── CVContext.tsx          # Global CV state management
+├── types/
+│   ├── CVTypes.ts             # CV data types
+│   └── TemplateTypes.ts       # Template types
+├── utils/
+│   └── pdfUtils.ts            # PDF export utilities
+├── index.css                  # Global styles
+└── App.tsx                    # Root component
+```
 
----
+## 🎨 Design System
 
----
+### Colors
+- **Primary**: #1a2e4a (Deep Navy)
+- **Accent**: #d4a574 (Gold)
+- **Background**: #faf8f3 (Cream)
+- **Foreground**: #0f1729 (Dark Navy)
+
+### Typography
+- **Heading Font**: Playfair Display (Serif)
+- **Body Font**: Inter (Sans-serif)
+
+### Spacing
+- Base unit: 0.25rem (4px)
+- Comfortable spacing for readability
+
+### Shadows
+- `shadow-premium-sm`: Subtle shadows
+- `shadow-premium-md`: Default elevation
+- `shadow-premium-lg`: Hover state
+- `shadow-premium-xl`: Maximum elevation
+
+## 🎯 Usage
+
+1. **Fill in Your Information**: Start with personal info, then add education, experience, etc.
+2. **See Live Preview**: Watch your CV update in real-time on the right panel
+3. **Switch Templates**: Choose from Modern, Classic, or Creative designs
+4. **Export Your CV**: Download as PDF or copy as text
+
+## 🛠️ Technologies
+
+- **React 18**: UI library
+- **TypeScript**: Type safety
+- **Tailwind CSS**: Utility-first styling
+- **Vite**: Build tool
+- **Lucide React**: Icon library
+- **html2canvas**: DOM to canvas conversion
+- **jsPDF**: PDF generation
+- **react-hot-toast**: Toast notifications
+
+## 📱 Responsive Design
+
+- **Mobile** (375px - 640px): Stacked layout, optimized touch targets
+- **Tablet** (641px - 1024px): Adjusted spacing and font sizes
+- **Desktop** (1025px+): Full split-view layout
+
+## 🎓 Features Breakdown
+
+### Personal Information
+- Full name, job title, location, email, phone
+- Professional links (GitHub, LinkedIn, Portfolio, etc.)
+
+### Professional Summary
+- Brief overview of your professional background
+
+### Skills
+- Add unlimited skills with easy add/remove functionality
+
+### Work Experience
+- Job title, company, dates, and achievements
+- Support for multiple positions
+
+### Education
+- Degree, institution, graduation year, description
+- Multiple educational entries
+
+### Projects
+- Project name, description, and URL
+- Showcase your work
+
+### Certifications
+- Certification name, issuer, and date
+- Professional credentials
+
+### Languages
+- Language name and proficiency level
+- Multiple language support
+
+### Awards & Honors
+- Award title, issuer, date, and description
+- Recognize achievements
+
+## 🔄 State Management
+
+The app uses React Context API for global state management. All CV data is stored in `CVContext` and can be accessed from any component using the `useCV()` hook.
+
+## 📤 Export Options
+
+### PDF Export
+- High-quality rendering with proper formatting
+- A4 page size
+- Automatic pagination for multi-page CVs
+- Print-ready styling
+
+### Copy as Text
+- Quick copy to clipboard
+- Useful for pasting into other applications
+
+## 🎨 Customization
+
+### Colors
+Edit CSS variables in `src/index.css`:
+```css
+:root {
+  --primary: #1a2e4a;
+  --accent: #d4a574;
+  --background: #faf8f3;
+  /* ... other variables */
+}
+```
+
+### Templates
+Add new templates in `src/types/TemplateTypes.ts` and update `CVPreview.tsx` to apply template-specific styles.
+
+## 🐛 Troubleshooting
+
+### PDF Export Not Working
+- Ensure the CV preview element has id="cv-preview"
+- Check browser console for errors
+- Try a different browser
+
+### Styling Issues
+- Clear browser cache
+- Rebuild the project: `npm run build`
+- Check that Tailwind CSS is properly configured
+
+## 📝 License
+
+MIT License - feel free to use this project for personal or commercial purposes.
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how to get started:
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-```bash
-# 1. Fork the repository
+## 📧 Contact
 
-# 2. Create a new branch
-git checkout -b feature/your-feature-name
-
-# 3. Make your changes and commit
-git commit -m "feat: add your-feature-name"
-
-# 4. Push to your forked repo
-git push origin feature/your-feature-name
-
-# 5. Open a pull request on the main repository
-```
+For questions or feedback, please open an issue on GitHub.
 
 ---
 
-## 📬 Contact
-
-Feel free to reach out for feedback, collaboration, or questions:
-
-- **Email:** [zohirben001@gmail.com](mailto:zohirben001.com)  
-- **GitHub:** [@zohirben](https://github.com/zohirben)
-
----
-
-Enjoy using **CV-Craft-AI** to build your perfect resume! 🎉
-
-**Don't forget to leave a star!** 😄
+**Made with ❤️ by the CV Craft Team**

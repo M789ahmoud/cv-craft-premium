@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCV } from '../../context/CVContext';
-import { Mail, Phone, MapPin, Globe, Briefcase } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, Briefcase, Award, BookOpen, Code, Globe2, Zap } from 'lucide-react';
 
 const CVPreview: React.FC = () => {
   const { cvData } = useCV();
@@ -20,36 +20,47 @@ const CVPreview: React.FC = () => {
   return (
     <div 
       id="cv-preview"
-      className="bg-white shadow-lg rounded-lg max-w-2xl mx-auto p-8 min-h-[297mm] print:shadow-none print:p-0 print:min-h-0"
+      className="card shadow-premium-lg max-w-2xl mx-auto print:shadow-none print:p-0 print:min-h-0"
+      style={{
+        backgroundColor: 'var(--card)',
+        minHeight: '297mm',
+        padding: '2rem',
+      }}
     >
       {/* Header / Personal Info */}
-      <div className="border-b pb-6 mb-6">
-        <h1 className="text-3xl font-bold text-gray-900 mb-1">
+      <div style={{ borderBottom: '2px solid var(--accent)', paddingBottom: '1.5rem', marginBottom: '1.5rem' }}>
+        <h1 
+          className="font-serif font-bold mb-1" 
+          style={{ fontSize: '2.5rem', color: 'var(--primary)' }}
+        >
           {personalInfo.fullName || 'Your Name'}
         </h1>
         
-        <h2 className="text-xl text-blue-700 font-medium mb-4">
+        <h2 
+          className="font-medium mb-4" 
+          style={{ fontSize: '1.25rem', color: 'var(--accent)' }}
+        >
           {personalInfo.jobTitle || 'Professional Title'}
         </h2>
         
-        <div className="flex flex-wrap text-gray-600 gap-y-2">
+        <div className="flex flex-wrap gap-4 text-sm" style={{ color: 'var(--muted-foreground)' }}>
           {personalInfo.location && (
-            <div className="mr-6 flex items-center text-sm">
-              <MapPin size={16} className="mr-1" />
+            <div className="flex items-center gap-2">
+              <MapPin size={16} style={{ color: 'var(--accent)' }} />
               {personalInfo.location}
             </div>
           )}
           
           {personalInfo.email && (
-            <div className="mr-6 flex items-center text-sm">
-              <Mail size={16} className="mr-1" />
+            <div className="flex items-center gap-2">
+              <Mail size={16} style={{ color: 'var(--accent)' }} />
               {personalInfo.email}
             </div>
           )}
           
           {personalInfo.phone && (
-            <div className="mr-6 flex items-center text-sm">
-              <Phone size={16} className="mr-1" />
+            <div className="flex items-center gap-2">
+              <Phone size={16} style={{ color: 'var(--accent)' }} />
               {personalInfo.phone}
             </div>
           )}
@@ -57,11 +68,11 @@ const CVPreview: React.FC = () => {
         
         {/* Links */}
         {links.length > 0 && (
-          <div className="flex flex-wrap mt-3 gap-x-4 gap-y-2">
+          <div className="flex flex-wrap gap-4 mt-3">
             {links.map((link) => (
-              <div key={link.id} className="text-blue-600 flex items-center text-sm">
-                <Globe size={16} className="mr-1" />
-                <span className="hover:underline">{link.name}</span>
+              <div key={link.id} className="flex items-center gap-2 text-sm" style={{ color: 'var(--accent)' }}>
+                <Globe size={16} />
+                <span className="hover:underline cursor-pointer">{link.name}</span>
               </div>
             ))}
           </div>
@@ -70,21 +81,37 @@ const CVPreview: React.FC = () => {
 
       {/* Summary */}
       {summary && (
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 border-b pb-1">Professional Summary</h3>
-          <p className="text-gray-700">{summary}</p>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <h3 
+            className="font-serif font-bold mb-2" 
+            style={{ fontSize: '1.125rem', color: 'var(--primary)' }}
+          >
+            Professional Summary
+          </h3>
+          <p style={{ color: 'var(--foreground)', lineHeight: '1.6' }}>{summary}</p>
         </div>
       )}
 
       {/* Skills */}
       {skills.length > 0 && (
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 border-b pb-1">Skills</h3>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <h3 
+            className="font-serif font-bold mb-3 flex items-center gap-2" 
+            style={{ fontSize: '1.125rem', color: 'var(--primary)' }}
+          >
+            <Zap size={18} style={{ color: 'var(--accent)' }} />
+            Skills
+          </h3>
           <div className="flex flex-wrap gap-2">
             {skills.map((skill, index) => (
               <span 
                 key={index} 
-                className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm"
+                className="px-3 py-1 rounded-full text-sm font-medium transition-all"
+                style={{
+                  backgroundColor: 'rgba(212, 165, 116, 0.1)',
+                  color: 'var(--accent)',
+                  border: '1px solid rgba(212, 165, 116, 0.3)',
+                }}
               >
                 {skill.name}
               </span>
@@ -95,20 +122,28 @@ const CVPreview: React.FC = () => {
 
       {/* Experience */}
       {experience.length > 0 && (
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 border-b pb-1">Work Experience</h3>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <h3 
+            className="font-serif font-bold mb-3 flex items-center gap-2" 
+            style={{ fontSize: '1.125rem', color: 'var(--primary)' }}
+          >
+            <Briefcase size={18} style={{ color: 'var(--accent)' }} />
+            Work Experience
+          </h3>
           <div className="space-y-4">
-            {experience.map((exp) => (
-              <div key={exp.id}>
-                <div className="flex justify-between items-start">
+            {experience.map((exp, idx) => (
+              <div key={exp.id} style={{ paddingBottom: idx !== experience.length - 1 ? '1rem' : '0' }}>
+                <div className="flex justify-between items-start mb-1">
                   <div>
-                    <h4 className="font-medium text-gray-900">{exp.title || 'Job Title'}</h4>
-                    <div className="text-gray-700 flex items-center">
-                      <Briefcase size={14} className="mr-1" />
+                    <h4 className="font-bold" style={{ color: 'var(--primary)' }}>
+                      {exp.title || 'Job Title'}
+                    </h4>
+                    <div className="flex items-center gap-1 text-sm" style={{ color: 'var(--accent)' }}>
+                      <Briefcase size={14} />
                       {exp.company || 'Company Name'}
                     </div>
                   </div>
-                  <div className="text-sm text-gray-600">
+                  <div className="text-sm" style={{ color: 'var(--muted-foreground)' }}>
                     {exp.startDate && (exp.endDate || exp.current) ? (
                       <>
                         {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
@@ -120,10 +155,10 @@ const CVPreview: React.FC = () => {
                 </div>
                 
                 {exp.achievements.length > 0 && (
-                  <ul className="list-disc list-inside mt-2 space-y-1 text-gray-700">
+                  <ul className="list-disc list-inside mt-2 space-y-1 text-sm" style={{ color: 'var(--foreground)' }}>
                     {exp.achievements.map((achievement, index) => (
                       achievement.trim() && (
-                        <li key={index} className="text-sm">
+                        <li key={index}>
                           {achievement}
                         </li>
                       )
@@ -138,17 +173,27 @@ const CVPreview: React.FC = () => {
 
       {/* Education */}
       {education.length > 0 && (
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 border-b pb-1">Education</h3>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <h3 
+            className="font-serif font-bold mb-3 flex items-center gap-2" 
+            style={{ fontSize: '1.125rem', color: 'var(--primary)' }}
+          >
+            <BookOpen size={18} style={{ color: 'var(--accent)' }} />
+            Education
+          </h3>
           <div className="space-y-4">
-            {education.map((edu) => (
-              <div key={edu.id}>
-                <div className="flex justify-between items-start">
+            {education.map((edu, idx) => (
+              <div key={edu.id} style={{ paddingBottom: idx !== education.length - 1 ? '1rem' : '0' }}>
+                <div className="flex justify-between items-start mb-1">
                   <div>
-                    <h4 className="font-medium text-gray-900">{edu.degree || 'Degree'}</h4>
-                    <div className="text-gray-700">{edu.institution || 'Institution'}</div>
+                    <h4 className="font-bold" style={{ color: 'var(--primary)' }}>
+                      {edu.degree || 'Degree'}
+                    </h4>
+                    <div className="text-sm" style={{ color: 'var(--accent)' }}>
+                      {edu.institution || 'Institution'}
+                    </div>
                   </div>
-                  <div className="text-sm text-gray-600">
+                  <div className="text-sm" style={{ color: 'var(--muted-foreground)' }}>
                     {edu.startYear && edu.endYear ? (
                       <>
                         {edu.startYear} - {edu.endYear}
@@ -159,7 +204,9 @@ const CVPreview: React.FC = () => {
                   </div>
                 </div>
                 {edu.description && (
-                  <p className="text-sm text-gray-700 mt-1">{edu.description}</p>
+                  <p className="text-sm mt-1" style={{ color: 'var(--foreground)' }}>
+                    {edu.description}
+                  </p>
                 )}
               </div>
             ))}
@@ -169,17 +216,27 @@ const CVPreview: React.FC = () => {
 
       {/* Projects */}
       {projects.length > 0 && (
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 border-b pb-1">Projects</h3>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <h3 
+            className="font-serif font-bold mb-3 flex items-center gap-2" 
+            style={{ fontSize: '1.125rem', color: 'var(--primary)' }}
+          >
+            <Code size={18} style={{ color: 'var(--accent)' }} />
+            Projects
+          </h3>
           <div className="space-y-4">
-            {projects.map((project) => (
-              <div key={project.id}>
-                <h4 className="font-medium text-gray-900">{project.name || 'Project Name'}</h4>
+            {projects.map((project, idx) => (
+              <div key={project.id} style={{ paddingBottom: idx !== projects.length - 1 ? '1rem' : '0' }}>
+                <h4 className="font-bold" style={{ color: 'var(--primary)' }}>
+                  {project.name || 'Project Name'}
+                </h4>
                 {project.description && (
-                  <p className="text-sm text-gray-700 mt-1">{project.description}</p>
+                  <p className="text-sm mt-1" style={{ color: 'var(--foreground)' }}>
+                    {project.description}
+                  </p>
                 )}
                 {project.url && (
-                  <div className="text-sm text-blue-600 mt-1 hover:underline cursor-pointer">
+                  <div className="text-sm mt-1 hover:underline cursor-pointer" style={{ color: 'var(--accent)' }}>
                     {project.url}
                   </div>
                 )}
@@ -191,19 +248,27 @@ const CVPreview: React.FC = () => {
 
       {/* Certifications */}
       {certifications.length > 0 && (
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 border-b pb-1">Certifications</h3>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <h3 
+            className="font-serif font-bold mb-3 flex items-center gap-2" 
+            style={{ fontSize: '1.125rem', color: 'var(--primary)' }}
+          >
+            <Award size={18} style={{ color: 'var(--accent)' }} />
+            Certifications
+          </h3>
           <div className="space-y-2">
             {certifications.map((cert) => (
-              <div key={cert.id} className="flex justify-between">
+              <div key={cert.id} className="flex justify-between text-sm">
                 <div>
-                  <span className="font-medium text-gray-800">{cert.name || 'Certification'}</span>
+                  <span className="font-medium" style={{ color: 'var(--primary)' }}>
+                    {cert.name || 'Certification'}
+                  </span>
                   {cert.issuer && (
-                    <span className="text-gray-600"> - {cert.issuer}</span>
+                    <span style={{ color: 'var(--muted-foreground)' }}> - {cert.issuer}</span>
                   )}
                 </div>
                 {cert.date && (
-                  <div className="text-sm text-gray-600">{cert.date}</div>
+                  <div style={{ color: 'var(--muted-foreground)' }}>{cert.date}</div>
                 )}
               </div>
             ))}
@@ -213,14 +278,20 @@ const CVPreview: React.FC = () => {
 
       {/* Languages */}
       {languages.length > 0 && (
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 border-b pb-1">Languages</h3>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <h3 
+            className="font-serif font-bold mb-3 flex items-center gap-2" 
+            style={{ fontSize: '1.125rem', color: 'var(--primary)' }}
+          >
+            <Globe2 size={18} style={{ color: 'var(--accent)' }} />
+            Languages
+          </h3>
           <div className="space-y-1">
             {languages.map((lang) => (
-              <div key={lang.id} className="flex justify-between text-gray-700">
+              <div key={lang.id} className="flex justify-between text-sm" style={{ color: 'var(--foreground)' }}>
                 <span>{lang.name || 'Language'}</span>
                 {lang.proficiency && (
-                  <span className="text-gray-600">{lang.proficiency}</span>
+                  <span style={{ color: 'var(--muted-foreground)' }}>{lang.proficiency}</span>
                 )}
               </div>
             ))}
@@ -230,22 +301,36 @@ const CVPreview: React.FC = () => {
 
       {/* Awards */}
       {awards.length > 0 && (
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 border-b pb-1">Awards & Honors</h3>
+        <div>
+          <h3 
+            className="font-serif font-bold mb-3 flex items-center gap-2" 
+            style={{ fontSize: '1.125rem', color: 'var(--primary)' }}
+          >
+            <Award size={18} style={{ color: 'var(--accent)' }} />
+            Awards & Honors
+          </h3>
           <div className="space-y-3">
             {awards.map((award) => (
               <div key={award.id}>
                 <div className="flex justify-between">
-                  <span className="font-medium text-gray-800">{award.title || 'Award'}</span>
+                  <span className="font-medium" style={{ color: 'var(--primary)' }}>
+                    {award.title || 'Award'}
+                  </span>
                   {award.date && (
-                    <span className="text-sm text-gray-600">{award.date}</span>
+                    <span className="text-sm" style={{ color: 'var(--muted-foreground)' }}>
+                      {award.date}
+                    </span>
                   )}
                 </div>
                 {award.issuer && (
-                  <div className="text-sm text-gray-700">{award.issuer}</div>
+                  <div className="text-sm" style={{ color: 'var(--accent)' }}>
+                    {award.issuer}
+                  </div>
                 )}
                 {award.description && (
-                  <p className="text-sm text-gray-700 mt-1">{award.description}</p>
+                  <p className="text-sm mt-1" style={{ color: 'var(--foreground)' }}>
+                    {award.description}
+                  </p>
                 )}
               </div>
             ))}
